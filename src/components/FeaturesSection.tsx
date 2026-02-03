@@ -1,4 +1,4 @@
-import { Heart, Brain, Shield, Activity } from 'lucide-react'
+
 
 interface Feature {
   icon: React.ReactNode
@@ -9,22 +9,22 @@ interface Feature {
 export default function FeaturesSection() {
   const features: Feature[] = [
     {
-      icon: <Heart className="h-8 w-8 text-red-500" />,
+      icon: <span className="text-3xl">❤️</span>,
       title: "Heart Health",
       description: "Support your cardiovascular system with our premium heart health supplements and omega-3 fatty acids."
     },
     {
-      icon: <Brain className="h-8 w-8 text-purple-500" />,
+      icon: <span className="text-3xl">🧠</span>,
       title: "Brain & Memory",
       description: "Enhance cognitive function and memory with our scientifically formulated brain health products."
     },
     {
-      icon: <Shield className="h-8 w-8 text-green-500" />,
+      icon: <span className="text-3xl">🛡️</span>,
       title: "Immune Support",
       description: "Boost your natural defenses with vitamins C, D, zinc, and herbal immune support formulas."
     },
     {
-      icon: <Activity className="h-8 w-8 text-blue-500" />,
+      icon: <span className="text-3xl">⚡</span>,
       title: "Energy & Vitality",
       description: "Increase energy levels and combat fatigue with our natural energy-boosting supplements."
     }

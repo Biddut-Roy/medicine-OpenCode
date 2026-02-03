@@ -2,10 +2,14 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Menu, X, ShoppingCart, User, Search } from 'lucide-react'
+import { useCart } from '@/context/CartContext'
+import { useAuth } from '@/context/AuthContext'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { getTotalItems } = useCart()
+  const { user, logout } = useAuth()
+  const cartItemsCount = getTotalItems()
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -35,22 +39,52 @@ export default function Header() {
             <Link href="/about" className="text-gray-700 hover:text-green-600 transition-colors">
               About
             </Link>
+            <Link href="/admin" className="text-gray-700 hover:text-green-600 transition-colors font-medium">
+              Admin
+            </Link>
           </nav>
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-4">
             <button className="p-2 text-gray-700 hover:text-green-600">
-              <Search className="h-5 w-5" />
+              🔍
             </button>
-            <button className="p-2 text-gray-700 hover:text-green-600">
-              <User className="h-5 w-5" />
-            </button>
-            <button className="p-2 text-gray-700 hover:text-green-600 relative">
-              <ShoppingCart className="h-5 w-5" />
+            <div className="relative group">
+              <button className="p-2 text-gray-700 hover:text-green-600">
+                👤
+              </button>
+              {user && (
+                <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                  <div className="px-4 py-2 text-sm text-gray-700 border-b">
+                    <p className="font-medium">{user.firstName} {user.lastName}</p>
+                    <p className="text-gray-500">{user.email}</p>
+                  </div>
+                  <Link href="/profile" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                    My Profile
+                  </Link>
+                  <Link href="/orders" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                    My Orders
+                  </Link>
+                  <button
+                    onClick={logout}
+                    className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              )}
+              {!user && (
+                <Link href="/auth/login" className="text-sm text-green-600 hover:text-green-700">
+                  Sign In
+                </Link>
+              )}
+            </div>
+            <Link href="/cart" className="p-2 text-gray-700 hover:text-green-600 relative">
+              🛒
               <span className="absolute -top-1 -right-1 h-4 w-4 bg-green-600 text-white text-xs rounded-full flex items-center justify-center">
-                0
+                {cartItemsCount}
               </span>
-            </button>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -59,7 +93,7 @@ export default function Header() {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="p-2 text-gray-700 hover:text-green-600"
             >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isMenuOpen ? '✕' : '☰'}
             </button>
           </div>
         </div>
@@ -83,16 +117,43 @@ export default function Header() {
               <Link href="/about" className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-gray-50">
                 About
               </Link>
-              <div className="flex items-center space-x-4 px-3 py-2">
+              <Link href="/admin" className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-gray-50 font-medium">
+                Admin
+              </Link>
+              <div className="flex items-center space-x-4 px-3 py-2 border-t pt-4">
                 <button className="p-2 text-gray-700 hover:text-green-600">
-                  <Search className="h-5 w-5" />
+                  🔍
                 </button>
-                <button className="p-2 text-gray-700 hover:text-green-600">
-                  <User className="h-5 w-5" />
-                </button>
-                <button className="p-2 text-gray-700 hover:text-green-600">
-                  <ShoppingCart className="h-5 w-5" />
-                </button>
+                {user ? (
+                  <div className="flex-1">
+                    <div className="text-sm text-gray-700 mb-2">
+                      <p className="font-medium">{user.firstName} {user.lastName}</p>
+                      <p className="text-gray-500">{user.email}</p>
+                    </div>
+                    <Link href="/profile" className="block px-3 py-1 text-sm text-gray-700 hover:bg-gray-100">
+                      My Profile
+                    </Link>
+                    <Link href="/orders" className="block px-3 py-1 text-sm text-gray-700 hover:bg-gray-100">
+                      My Orders
+                    </Link>
+                    <button
+                      onClick={logout}
+                      className="block w-full text-left px-3 py-1 text-sm text-gray-700 hover:bg-gray-100"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                ) : (
+                  <Link href="/auth/login" className="block px-3 py-1 text-sm text-green-600 hover:text-green-700">
+                    Sign In
+                  </Link>
+                )}
+                <Link href="/cart" className="p-2 text-gray-700 hover:text-green-600 relative">
+                  🛒
+                  <span className="absolute -top-1 -right-1 h-4 w-4 bg-green-600 text-white text-xs rounded-full flex items-center justify-center">
+                    {cartItemsCount}
+                  </span>
+                </Link>
               </div>
             </div>
           </div>

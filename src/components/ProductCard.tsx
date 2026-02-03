@@ -1,15 +1,12 @@
-import { Star, ShoppingCart, Heart } from 'lucide-react'
 
-interface ProductCardProps {
-  id: string
-  name: string
-  price: number
-  originalPrice?: number
-  image: string
-  rating: number
-  reviews: number
-  badge?: string
-}
+
+'use client'
+
+import { useRouter } from 'next/navigation'
+import { useCart } from '@/context/CartContext'
+import { Product } from '@/types'
+
+interface ProductCardProps extends Omit<Product, 'description' | 'category' | 'inStock' | 'createdAt' | 'updatedAt'> {}
 
 export default function ProductCard({ 
   id, 
@@ -21,8 +18,33 @@ export default function ProductCard({
   reviews, 
   badge 
 }: ProductCardProps) {
+  const router = useRouter()
+  const { addToCart } = useCart()
+  
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    const product: Product = {
+      id, 
+      name, 
+      price, 
+      originalPrice, 
+      image, 
+      rating, 
+      reviews, 
+      badge, 
+      inStock: true, 
+      category: 'vitamins',
+      description: '',
+      createdAt: new Date(), 
+      updatedAt: new Date()
+    }
+    addToCart(product, 1)
+  }
   return (
-    <div className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+    <div 
+      className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group cursor-pointer"
+      onClick={() => router.push(`/products/${id}`)}
+    >
       <div className="relative">
         <img 
           src={image} 
@@ -35,7 +57,7 @@ export default function ProductCard({
           </span>
         )}
         <button className="absolute top-2 right-2 p-2 bg-white rounded-full shadow-md hover:bg-gray-100 transition-colors">
-          <Heart className="h-4 w-4 text-gray-600 hover:text-red-500" />
+          <span className="text-gray-600 hover:text-red-500">❤️</span>
         </button>
       </div>
       
@@ -45,10 +67,9 @@ export default function ProductCard({
         <div className="flex items-center mb-2">
           <div className="flex items-center">
             {[...Array(5)].map((_, i) => (
-              <Star 
-                key={i} 
-                className={`h-4 w-4 ${i < rating ? 'text-yellow-400 fill-current' : 'text-gray-300'}`} 
-              />
+              <span key={i} className={`text-lg ${i < rating ? 'text-yellow-400' : 'text-gray-300'}`}>
+                ★
+              </span>
             ))}
           </div>
           <span className="text-sm text-gray-600 ml-2">({reviews})</span>
@@ -65,8 +86,11 @@ export default function ProductCard({
           </div>
         </div>
         
-        <button className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors flex items-center justify-center space-x-2">
-          <ShoppingCart className="h-4 w-4" />
+        <button 
+          onClick={handleAddToCart}
+          className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors flex items-center justify-center space-x-2"
+        >
+          <span>🛒</span>
           <span>Add to Cart</span>
         </button>
       </div>

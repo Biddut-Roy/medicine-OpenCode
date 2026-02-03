@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Facebook, Twitter, Instagram, Mail, Phone, MapPin } from 'lucide-react'
 
 export default function Footer() {
   return (
@@ -14,9 +13,9 @@ export default function Footer() {
               We're committed to helping you live your healthiest life.
             </p>
             <div className="flex space-x-4">
-              <Facebook className="h-5 w-5 text-gray-400 hover:text-green-400 cursor-pointer" />
-              <Twitter className="h-5 w-5 text-gray-400 hover:text-green-400 cursor-pointer" />
-              <Instagram className="h-5 w-5 text-gray-400 hover:text-green-400 cursor-pointer" />
+              <span className="text-gray-400 hover:text-green-400 cursor-pointer">📘</span>
+              <span className="text-gray-400 hover:text-green-400 cursor-pointer">🐦</span>
+              <span className="text-gray-400 hover:text-green-400 cursor-pointer">📷</span>
             </div>
           </div>
 
@@ -50,15 +49,15 @@ export default function Footer() {
             <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
             <div className="space-y-3">
               <div className="flex items-center space-x-2">
-                <Phone className="h-4 w-4 text-green-400" />
+                <span className="text-green-400">📞</span>
                 <span className="text-gray-300">1-800-HEALTHHUB</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Mail className="h-4 w-4 text-green-400" />
+                <span className="text-green-400">✉️</span>
                 <span className="text-gray-300">support@healthhub.com</span>
               </div>
               <div className="flex items-start space-x-2">
-                <MapPin className="h-4 w-4 text-green-400 mt-1" />
+                <span className="text-green-400 mt-1">📍</span>
                 <span className="text-gray-300">
                   123 Wellness Street<br />
                   Health City, HC 12345<br />
