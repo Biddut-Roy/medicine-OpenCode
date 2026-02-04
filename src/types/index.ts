@@ -48,6 +48,14 @@ export interface Address {
   isDefault: boolean
 }
 
+export interface Tracking {
+  id: string
+  trackingNumber: string
+  status: 'processing' | 'packing' | 'shifting' | 'completed'
+  updatedAt: Date
+  createdAt: Date
+}
+
 export interface Order {
   id: string
   items: CartItem[]
@@ -57,6 +65,9 @@ export interface Order {
   paymentMethod: string
   createdAt: Date
   estimatedDelivery?: Date
+  tracking?: Tracking
+  isGuestOrder?: boolean
+  guestWhatsApp?: string
 }
 
 export interface Category {

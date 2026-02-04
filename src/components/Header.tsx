@@ -39,6 +39,9 @@ export default function Header() {
             <Link href="/about" className="text-gray-700 hover:text-green-600 transition-colors">
               About
             </Link>
+            <Link href="/track" className="text-gray-700 hover:text-green-600 transition-colors">
+              Track Order
+            </Link>
             <Link href="/admin" className="text-gray-700 hover:text-green-600 transition-colors font-medium">
               Admin
             </Link>
@@ -116,6 +119,9 @@ export default function Header() {
               </Link>
               <Link href="/about" className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-gray-50">
                 About
+              </Link>
+              <Link href="/track" className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-gray-50">
+                Track Order
               </Link>
               <Link href="/admin" className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-gray-50 font-medium">
                 Admin
